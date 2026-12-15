@@ -1,0 +1,18 @@
+flowchart LR
+    CSV[(Kaggle CSV\nOne-Time Seed)] -->|scripts/seed_db.py| DB[(MongoDB 7.0\nDocker Container\nPort 27017)]
+
+    subgraph ML["ML Pipeline (Python / scikit-learn)"]
+        Q[PyMongo Query\nFind & Fetch] --> P[Preprocessing\nFlatten BSON, Impute,\nScale & OneHotEncode]
+        P --> T[Train & Evaluate\nLogistic Regression &\nRandom Forest]
+    end
+
+    DB -->|MongoDB Wire Protocol\nRead customers| Q
+    T -->|Write predictions &\nmodel_runs| DB
+    T -->|Save artifact| M[(churn_model.joblib)]
+
+    subgraph API["Web Application Layer"]
+        F[FastAPI Backend\nPort 8000] <-->|HTTP / JSON| UI[Browser Dashboard\nHTML / JS]
+    end
+
+    DB <-->|Read metrics/predictions\nWrite live predictions| F
+    M -->|Load for live scoring| F

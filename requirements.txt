@@ -1,0 +1,6 @@
+pymongo
+pandas
+scikit-learn
+joblib
+fastapi
+uvicorn
