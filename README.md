@@ -4,7 +4,7 @@
 End-to-end two-way integration between **MongoDB 7.0**, **scikit-learn**, and **FastAPI** for customer churn prediction. Customer profiles are stored as nested BSON documents (`demographics`, `services`, `billing`), queried directly from MongoDB for training, and predictions plus run metrics are written back into dedicated collections (`predictions`, `model_runs`).
 
 ## Project Deliverables
-
+- **GitHub Repository:** [https://github.com/OzanDilbaz/mongo-churn-ml]
 - **Project Report (PDF):** [Ozan_Dilbaz_240408022_Project_Report.pdf](./Ozan_Dilbaz_240408022_Project_Report.pdf)
 - **Architecture Diagrams:** [PNG Diagram](./mermaid-diagram-2026-12-21-113457.png) | [SVG Diagram](./mermaid-diagram-2026-12-21-113459.svg) | [Mermaid Source](./diagrams/architecture.mmd)
 - **Medium Article:** (https://medium.com/@odilbaz1427/building-a-two-way-machine-learning-pipeline-with-mongodb-python-and-fastapi-91ae9ed93c97)
